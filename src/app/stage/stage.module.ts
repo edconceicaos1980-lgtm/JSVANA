@@ -67,6 +67,13 @@ import { WapUrlDialogComponent } from './wap-url-dialog/wap-url-dialog.component
           load: () => import('./phase-pi-by-two/phase-pi-by-two.component').then(m => m.PhasePiByTwoModule)
         },
         {
+          name: 'mesa-graphic-eq',
+          load: () =>
+            import('./mesa-graphic-eq/mesa-graphic-eq.component').then(
+              m => m.MesaGraphicEQModule
+            )
+        },
+        {
           name: 'jch-1',
           load: () =>
             import('./cool-chorus/cool-chorus.component').then(
