@@ -1,0 +1,59 @@
+:host {
+  --stompbox-bg: #233a61;
+  --stompbox-label: #f4e9ef;
+  display: block;
+
+  .pedal-layout {
+    display: grid;
+    grid-template-rows: 1fr 65%;
+    height: 100%;
+  }
+
+  .controls {
+    margin: 6px;
+    padding: 5px 4px 2px;
+    display: grid;
+    grid-template-rows: 16px 12px 10px 1fr 1fr;
+    color: #f5edf4;
+    text-align: center;
+    background: linear-gradient(145deg, #3a203d, #172c4a);
+    border-radius: 5px;
+  }
+
+  .brand {
+    font-family: 'Audiowide', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .model {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  jsr-led {
+    justify-self: center;
+  }
+
+  .bands,
+  .levels {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .bands {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .levels {
+    grid-template-columns: repeat(2, 1fr);
+    align-self: center;
+    padding: 0 25px;
+  }
+
+  .switch {
+    --stompbox-bg: #243b61;
+    --stompbox-label: #f2e9ef;
+  }
+}
