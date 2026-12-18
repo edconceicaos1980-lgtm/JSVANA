@@ -122,6 +122,34 @@ export class StageComponent implements OnInit, OnDestroy {
       model: 'JDS-1'
     },
     {
+      id: 'ehx-small-clone',
+      type: 'Chorus',
+      brand: 'Electro-Harmonix',
+      name: 'Small Clone',
+      model: 'EHX Small Clone'
+    },
+    {
+      id: 'ehx-poly-chorus',
+      type: 'Chorus',
+      brand: 'Electro-Harmonix',
+      name: 'Poly Chorus / Echo Flanger',
+      model: 'EHX Poly Chorus'
+    },
+    {
+      id: 'tech21-sansamp-classic',
+      type: 'Overdrive',
+      brand: 'Tech 21',
+      name: 'SansAmp Classic',
+      model: 'SansAmp Classic'
+    },
+    {
+      id: 'digitech-freqout',
+      type: 'Phaser',
+      brand: 'DigiTech',
+      name: 'FreqOut (feedback-style approximation)',
+      model: 'FreqOut'
+    },
+    {
       id: 'jmt-2',
       type: 'Distortion',
       brand: 'JOSS',
@@ -306,6 +334,53 @@ export class StageComponent implements OnInit, OnDestroy {
     this.selectedPresetId = id;
     this.presetsManager.setCurrentPreset(id);
     this.afterConfigChange();
+  }
+
+  /** Exports the current amp and pedal chain as a portable JSON file. */
+  exportPresetJson(): void {
+    const snapshot = this.manager.takeSnapshot();
+    if (!snapshot) {
+      return;
+    }
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+      type: 'application/json'
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'JSVANA-preset.json';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /** Imports an amp and pedal chain from a previously exported JSON file. */
+  importPresetJson(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files && input.files[0];
+    if (!file) {
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(String(reader.result)) as Preset;
+        if (!imported || !imported.cabinet || !Array.isArray(imported.pedals)) {
+          throw new Error('Invalid JSVANA preset file');
+        }
+        const presetName = file.name.replace(/\\.json$/i, '') || 'Imported preset';
+        const result = this.presetsManager.addPreset(imported, presetName);
+        this.presets = result.presets;
+        this.selectedPresetId = result.id;
+        this.presetsManager.setCurrentPreset(result.id);
+        this.updatePresetsKeyMap();
+        this.afterConfigChange();
+      } catch (error) {
+        console.error('Could not import JSVANA preset:', error);
+      } finally {
+        input.value = '';
+      }
+    };
+    reader.readAsText(file);
   }
 
   addPedal(id: string): void {
