@@ -1,6 +1,6 @@
-# JS Rocks 🤘
+# JSVANA 🤘
 
-JS Rocks - Web Audio electric guitar effects and cabinets.
+JSVANA - guitar amp and effects simulator.
 
 ## Try it now ➡ [js-rocks.web.app](https://js-rocks.web.app)
 
