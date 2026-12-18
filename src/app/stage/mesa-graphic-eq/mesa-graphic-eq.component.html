@@ -33,7 +33,7 @@
           [max]="2"
           [step]="0.05"
           [value]="effect.inputValue"
-          (valueChanged)="effect.input = $event"
+          (valueChanged)="effect.inputLevel = $event"
         ></jsr-knob>
         <jsr-knob
           small
@@ -44,7 +44,7 @@
           [max]="2"
           [step]="0.05"
           [value]="effect.outputValue"
-          (valueChanged)="effect.output = $event"
+          (valueChanged)="effect.outputLevel = $event"
         ></jsr-knob>
       </div>
     </div>
