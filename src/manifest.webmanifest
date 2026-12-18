@@ -1,7 +1,7 @@
 {
-  "name": "JS Rocks",
-  "short_name": "JS Rocks",
-  "theme_color": "#7b1fa2",
+  "name": "JSVANA",
+  "short_name": "JSVANA",
+  "theme_color": "#303b55",
   "background_color": "#303030",
   "display": "standalone",
   "scope": "/",
