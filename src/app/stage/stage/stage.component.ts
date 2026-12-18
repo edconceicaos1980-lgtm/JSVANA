@@ -79,7 +79,8 @@ export class StageComponent implements OnInit, OnDestroy {
     'Phaser',
     'Tremolo',
     'Delay',
-    'Reverb'
+    'Reverb',
+    'Equalizer'
   ];
 
   /**
@@ -148,6 +149,13 @@ export class StageComponent implements OnInit, OnDestroy {
       brand: 'DigiTech',
       name: 'FreqOut (feedback-style approximation)',
       model: 'FreqOut'
+    },
+    {
+      id: 'mesa-graphic-eq',
+      type: 'Equalizer',
+      brand: 'Mesa/Boogie',
+      name: '5-Band Graphic EQ',
+      model: 'EQ'
     },
     {
       id: 'jmt-2',
