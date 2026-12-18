@@ -11,8 +11,8 @@ import { Effect, EffectInfo } from './effect';
 
 export interface MesaEQSettings extends Active {
   bands: number[];
-  input: number;
-  output: number;
+  inputLevel: number;
+  outputLevel: number;
 }
 
 export interface MesaEQInfo extends EffectInfo {
@@ -30,8 +30,8 @@ export class MesaGraphicEQ extends Effect<MesaEQSettings> {
   private outputSub$ = new BehaviorSubject<number>(1);
 
   readonly bands$ = this.bandsSub$.asObservable();
-  readonly input$ = this.inputSub$.asObservable();
-  readonly output$ = this.outputSub$.asObservable();
+  readonly inputLevel$ = this.inputSub$.asObservable();
+  readonly outputLevel$ = this.outputSub$.asObservable();
 
   get bandValues(): number[] {
     return this.bandsSub$.value;
@@ -63,14 +63,14 @@ export class MesaGraphicEQ extends Effect<MesaEQSettings> {
 
     const initial = {
       bands: [0, 0, 0, 0, 0],
-      input: 1,
-      output: 1,
+      inputLevel: 1,
+      outputLevel: 1,
       active: false,
       ...settings
     };
     initial.bands.forEach((value, index) => this.setBand(index, value));
-    this.input = initial.input;
-    this.output = initial.output;
+    this.inputLevel = initial.inputLevel;
+    this.outputLevel = initial.outputLevel;
     this.active = initial.active;
   }
 
@@ -83,13 +83,13 @@ export class MesaGraphicEQ extends Effect<MesaEQSettings> {
     this.filters[index].gain.setTargetAtTime(next, this.currentTime, 0.01);
   }
 
-  set input(value: number) {
+  set inputLevel(value: number) {
     const next = clamp(0, 2, value);
     this.inputSub$.next(next);
     this.inputStage.gain.setTargetAtTime(next, this.currentTime, 0.01);
   }
 
-  set output(value: number) {
+  set outputLevel(value: number) {
     const next = clamp(0, 2, value);
     this.outputSub$.next(next);
     this.outputStage.gain.setTargetAtTime(next, this.currentTime, 0.01);
@@ -98,25 +98,12 @@ export class MesaGraphicEQ extends Effect<MesaEQSettings> {
   takeSnapshot(): MesaEQInfo {
     const snapshot = super.takeSnapshot() as MesaEQInfo;
     snapshot.params = {
-      active: this.bandsSub$.value !== null && this.activeState,
+      ...snapshot.params,
       bands: [...this.bandsSub$.value],
-      input: this.inputSub$.value,
-      output: this.outputSub$.value
+      inputLevel: this.inputSub$.value,
+      outputLevel: this.outputSub$.value
     };
     return snapshot;
-  }
-
-  private get activeState(): boolean {
-    return this.isActive;
-  }
-
-  private get isActive(): boolean {
-    return this.activeSubValue;
-  }
-
-  private get activeSubValue(): boolean {
-    // Effect exposes active$ as an observable; its snapshot already stores this value.
-    return (this as any).activeSub$.value;
   }
 
   dispose(): void {
