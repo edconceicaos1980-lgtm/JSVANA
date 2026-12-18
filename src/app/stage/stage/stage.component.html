@@ -155,14 +155,16 @@
 
 <button
   mat-fab
-  aria-label="Add new effect"
+  aria-label="Open pedal menu"
   type="button"
   class="add-button"
   color="accent"
-  matTooltip="Add new effect"
+  matTooltip="Open pedal menu"
   [matMenuTriggerFor]="pedalBoardMenu"
 >
-  <mat-icon svgIcon="add"></mat-icon>
+  <svg class="pedal-menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 3.5h16M4 6.9h16M4 10.3h16M4 13.7h16M4 17.1h16M4 20.5h16" />
+  </svg>
 </button>
 
 <mat-menu #pedalBoardMenu="matMenu">
