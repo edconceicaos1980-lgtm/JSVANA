@@ -18,7 +18,8 @@ export type EffectType =
   | 'Phaser'
   | 'Tremolo'
   | 'Delay'
-  | 'Reverb';
+  | 'Reverb'
+  | 'Equalizer';
 
 export interface PedalDescriptor {
   id: string;
