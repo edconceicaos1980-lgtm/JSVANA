@@ -71,6 +71,7 @@ export class MesaGraphicEQComponent
 
 @NgModule({
   declarations: [MesaGraphicEQComponent],
+  bootstrap: [MesaGraphicEQComponent],
   imports: [CommonModule, KnobModule, LargeSwitchModule, LedModule, StompboxModule]
 })
 export class MesaGraphicEQModule {}
