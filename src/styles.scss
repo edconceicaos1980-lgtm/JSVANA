@@ -2,15 +2,15 @@
 @import 'theme';
 
 :root {
-  --stompbox-bg: #fff;
-  --led-color: #ba2424;
-  --stompbox-label: #000;
+  --stompbox-bg: #243b61;
+  --led-color: #c83750;
+  --stompbox-label: #f4edf2;
 }
 
 html,
 body {
   height: 100%;
-  background-color: #303030;
+  background: linear-gradient(145deg, #17253e 0%, #30203b 55%, #57253e 100%);
 }
 
 body {
@@ -53,7 +53,7 @@ button {
     transform: translateX(-50%);
     width: 74px;
     height: 74px;
-    background: #303030;
+    background: #24334d;
     top: -9px;
     border-radius: 50%;
   }
