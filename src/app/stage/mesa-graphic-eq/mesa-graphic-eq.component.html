@@ -1,0 +1,61 @@
+<jsr-stompbox boss (remove)="remove.emit()">
+  <div class="pedal-layout">
+    <div class="controls">
+      <div class="brand">MESA / BOOGIE</div>
+      <div class="model">5-BAND GRAPHIC EQ</div>
+      <jsr-led [active]="effect.active$ | async"></jsr-led>
+
+      <div class="bands">
+        <jsr-knob
+          *ngFor="let band of bands; let i = index"
+          small
+          silver
+          dots
+          [label]="band"
+          labelPosition="top"
+          [min]="-12"
+          [max]="12"
+          [step]="0.5"
+          units="dB"
+          [showValueSign]="true"
+          [value]="effect.bandValues[i]"
+          (valueChanged)="effect.setBand(i, $event)"
+        ></jsr-knob>
+      </div>
+
+      <div class="levels">
+        <jsr-knob
+          small
+          silver
+          label="INPUT"
+          labelPosition="top"
+          [min]="0"
+          [max]="2"
+          [step]="0.05"
+          [value]="effect.inputValue"
+          (valueChanged)="effect.input = $event"
+        ></jsr-knob>
+        <jsr-knob
+          small
+          silver
+          label="OUTPUT"
+          labelPosition="top"
+          [min]="0"
+          [max]="2"
+          [step]="0.05"
+          [value]="effect.outputValue"
+          (valueChanged)="effect.output = $event"
+        ></jsr-knob>
+      </div>
+    </div>
+
+    <jsr-large-switch
+      class="switch"
+      center
+      [name]="info.name"
+      [model]="info.model"
+      [active]="effect.active$ | async"
+      (switch)="effect.toggleBypass()"
+    ></jsr-large-switch>
+  </div>
+</jsr-stompbox>
