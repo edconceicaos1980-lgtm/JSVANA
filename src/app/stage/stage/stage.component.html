@@ -101,6 +101,11 @@
   >
     <mat-icon svgIcon="delete"></mat-icon>
   </button>
+  <button type="button" mat-button (click)="exportPresetJson()">Export JSON</button>
+  <label class="json-import-button" mat-button>
+    Import JSON
+    <input type="file" accept="application/json,.json" (change)="importPresetJson($event)" hidden />
+  </label>
 </jsr-page-actions>
 
 <jsr-nav-configurations>
