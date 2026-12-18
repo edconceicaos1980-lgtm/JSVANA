@@ -51,6 +51,22 @@ import { WapUrlDialogComponent } from './wap-url-dialog/wap-url-dialog.component
             )
         },
         {
+          name: 'ehx-small-clone',
+          load: () => import('./cool-chorus/cool-chorus.component').then(m => m.CoolChorusModule)
+        },
+        {
+          name: 'ehx-poly-chorus',
+          load: () => import('./cool-chorus/cool-chorus.component').then(m => m.CoolChorusModule)
+        },
+        {
+          name: 'tech21-sansamp-classic',
+          load: () => import('./overdrive/overdrive.component').then(m => m.OverdriveModule)
+        },
+        {
+          name: 'digitech-freqout',
+          load: () => import('./phase-pi-by-two/phase-pi-by-two.component').then(m => m.PhasePiByTwoModule)
+        },
+        {
           name: 'jch-1',
           load: () =>
             import('./cool-chorus/cool-chorus.component').then(
