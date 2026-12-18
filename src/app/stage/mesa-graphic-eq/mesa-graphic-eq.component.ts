@@ -45,8 +45,8 @@ export class MesaGraphicEQComponent
 
   params: MesaEQSettings = {
     bands: [0, 0, 0, 0, 0],
-    input: 1,
-    output: 1,
+    inputLevel: 1,
+    outputLevel: 1,
     active: false
   };
 
