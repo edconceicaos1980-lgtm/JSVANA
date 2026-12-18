@@ -24,3 +24,9 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Build Angular app
         run: npm run build
+      - name: Upload ready-to-host website
+        uses: actions/upload-artifact@v4
+        with:
+          name: JSVANA-ready-website
+          path: dist/js-rocks/browser/
+          if-no-files-found: error
