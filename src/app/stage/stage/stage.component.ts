@@ -375,7 +375,7 @@ export class StageComponent implements OnInit, OnDestroy {
         if (!imported || !imported.cabinet || !Array.isArray(imported.pedals)) {
           throw new Error('Invalid JSVANA preset file');
         }
-        const presetName = file.name.replace(/\\.json$/i, '') || 'Imported preset';
+        const presetName = file.name.replace(/\.json$/i, '') || 'Imported preset';
         const result = this.presetsManager.addPreset(imported, presetName);
         this.presets = result.presets;
         this.selectedPresetId = result.id;
